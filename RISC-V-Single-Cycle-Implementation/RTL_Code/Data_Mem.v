@@ -13,7 +13,7 @@ always @(*) begin
     if(~rst)
         RD = 0;
     else
-        RD = RAM[A[31:0]>>2] ; //为什么取 PC 的 [11:2]？
+        RD = RAM[A[11:2]] ; //为什么取 PC 的 [11:2]？
                             //PC 是按字节编址的，与存储器的字地址不同
                             //PC 每增加 4，存储器地址才增加 1
                             //所以要把 PC 除以 4（右移 2 位）得到存储器地址
@@ -22,6 +22,6 @@ end
 //写操作
 always @ (posedge clk) begin
     if (WE) 
-        RAM[A[31:0]>>2] <= WD ;
+        RAM[A[11:2]] <= WD ;
 end 
 endmodule

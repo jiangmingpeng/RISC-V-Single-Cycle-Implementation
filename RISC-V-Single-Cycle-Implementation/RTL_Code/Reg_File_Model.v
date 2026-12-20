@@ -12,14 +12,14 @@ end
 //已注释：reg [31:0] write_reg ; //在时钟边沿从 Result 写入数据的寄存器
 
 //读操作是组合逻辑，写操作是时序逻辑
-//选择 RD1（rs1）
-assign RD1 = registers[A1];
-//选择 RD2（rs2）
-assign RD2 = registers[A2];
+//选择 RD1（rs1）；x0 恒为 0
+assign RD1 = (A1 == 5'd0) ? 32'd0 : registers[A1];
+//选择 RD2（rs2）；x0 恒为 0
+assign RD2 = (A2 == 5'd0) ? 32'd0 : registers[A2];
 //选择要写入的寄存器（rd）
-//写操作是时序逻辑
+//写操作是时序逻辑，x0 不允许写入
 always @ (posedge clk ) begin
-    if (WE3)
+    if (WE3 && (A3 != 5'd0))
         registers[A3] <= WD3 ;
 end
 endmodule

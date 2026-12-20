@@ -9,8 +9,8 @@ always @(*) begin
         3'b000 : ALUResult = SrcA + SrcB ; //加
         3'b001 : ALUResult = SrcA - SrcB ; //减
         3'b101 : begin  //slt（小于则置位）
-            if (SrcA < SrcB)
-                ALUResult = SrcA ;
+            if ($signed(SrcA) < $signed(SrcB))
+                ALUResult = 32'd1 ;
             else
                 ALUResult = 0 ;
         end
